@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}Attendance Summary{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Attendance Summary</h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Total Records</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                    <th>Leave</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in attendance_summary %}
+                <tr>
+                    <td>{{ record.attendance_date }}</td>
+                    <td>{{ record.total_records }}</td>
+                    <td>{{ record.present }}</td>
+                    <td>{{ record.absent }}</td>
+                    <td>{{ record.leave_count }}</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
